@@ -111,9 +111,10 @@ Fields
 [[Take the Lighthouse path-&gt;Lighthouse path]]
 [[Walk through the field]]</tw-passagedata><tw-passagedata pid="20" name="East path" tags="" position="875,1550" size="100,100"></tw-passagedata><tw-passagedata pid="21" name="Windmill cliff" tags="" position="1125,1675" size="100,100">You follow the path for a short while, before it opens to clear area. At the end of the small clearing is a cliff, dropping down to the beach. The ground is rocky and solid. The wind is strong here, blowing your hair across your face.
 
-(link:&quot;\&quot;This is a good spot for the windmill...\&quot;&quot;)[//&quot;I should tell the Professor.&quot;//
-{(set: $windmillCliffFound to true)}]
-
+(if: $windmillCliffFound is false)[(link:&quot;\&quot;This is a good spot for the windmill...\&quot;&quot;)[//&quot;I should tell the Professor.&quot;//
+{(set: $windmillCliffFound to true)}]]
+(if: $windmillCliffReported is true)[ Lucy is kneeling down, hammering iron pegs into the tough ground.
+[[Approach Lucy]] ]
 [[Back-&gt;West path]]</tw-passagedata><tw-passagedata pid="22" name="Lighthouse path" tags="" position="1250,1675" size="100,100"></tw-passagedata><tw-passagedata pid="23" name="Walk through the field" tags="" position="1000,1675" size="100,100">You walk through the tall green grass, pushing the dew covered blades out of the way.
 At the oppisite end of the field, you see what looks like a barn.
 To your right, back towards the treeline, is a small opening in the trees. Many colorful flowers can be seen.
@@ -243,10 +244,18 @@ Helvia smiles. &quot;Nice to meet you $playerName.&quot;
 {(if: $nameGiven is false)[ [[Introduce yourself]] ]}
 {(if: $memoryGiven is true and $nameGiven is true)[ [[Continue-&gt;given]] ]}</tw-passagedata><tw-passagedata pid="45" name="given" tags="" position="575,1700" size="100,100">Once you introduce yourself, Marcellus waves for you to follow him.
 
-He walks back up the beach, Helvia wandering further ahead. The three of you walk in silence for a while. You st</tw-passagedata><tw-passagedata pid="46" name="Inside town hall" tags="" position="1625,1425" size="100,100">You are inside the town hall. It has a round table and chairs in the center, and a fireplace in the corner.
+He walks back up the beach, Helvia wandering further ahead. The three of you walk in silence for a while. Soon, small buildings come into view. They are rugged, but appear sturdy. You note the building materials are varied and strange. Sheet metal, bricks, mud, straw. Evidently the people here must have scavenged for it.
+
+You enter what appears to be the town square. A large stone sits in the center. It has something carved into it. The words &quot;New Termina.&quot; The fog gives the small town an eerie feel.
+
+Marcellus waves his arm over the stone and the surronding buildings. &quot;Welcome to New Termina,&quot; he declares dramatically. 
+
+[[&quot;It&#39;s... charming!&quot;]]
+[[&quot;How do I go home?&quot;]]</tw-passagedata><tw-passagedata pid="46" name="Inside town hall" tags="" position="1625,1425" size="100,100">You are inside the town hall. It has a round table and chairs in the center, and a fireplace in the corner.
 
 Anton sits in a chair, with maps laid out on the table.
 
+[[Leave-&gt;Town Hall]]
 (if: $windmillCliffFound is true)[ [[&quot;I think I found a good spot for the windmill.&quot;]] ]</tw-passagedata><tw-passagedata pid="47" name="WindmillCliffQuest" tags="" position="1000,500" size="100,100">After a moment of silence, Anton speaks up. &quot;Well, I might have a job for you. Might help you get your bearings, get a feel for the island.&quot;
 
 (link:&quot;\&quot;What is it?\&quot;&quot;)[=
@@ -267,7 +276,15 @@ Anton looks up from the table. &quot;Really? Let&#39;s hear it then.&quot;
 
 (link: &quot;Tell him about the cliff.&quot;)[=//You tell him about the cliff.//
 
-</tw-passagedata></tw-storydata>
+He rubs his chin listening to your explaination. &quot;Alright. I trust you. I&#39;ll let Lucy know. See if you can meet her there sometime soon.&quot;
+(set: $windmillCliffReported to true)(set: $isLucyHome to false)
+[[&quot;Yes sir.&quot;-&gt;Inside town hall]]</tw-passagedata><tw-passagedata pid="50" name="Approach Lucy" tags="" position="1250,1800" size="100,100"></tw-passagedata><tw-passagedata pid="51" name="&quot;How do I go home?&quot;" tags="" position="700,1825" size="100,100">//&quot;How do I go home?&quot;//
+
+Marcellus glances away awkwardly. &quot;Well,&quot; he starts, rubbing the back of his neck, &quot;we can worry about that later.&quot; Helvia also avoids eye contact, neither of them seem keen to answer your question.
+
+Helvia pipes up, &quot;We&#39;ll take you to our dad. He&#39;s in charge around here.&quot; She waves you towards a building constructed entirely of stone.&quot;
+
+[[Follow]]</tw-passagedata><tw-passagedata pid="52" name="&quot;It&#39;s... charming!&quot;" tags="" position="575,1825" size="100,100">//&quot;It&#39;s... charming!</tw-passagedata><tw-passagedata pid="53" name="Follow" tags="" position="575,1950" size="100,100"></tw-passagedata></tw-storydata>
 <script title="Twine engine code" data-main="harlowe">(function(){"use strict";
 var require,define;!function(){var e={},r={};require=function(i){var n=e[i];return n&&(r[i]=n[1].apply(void 0,n[0].map(require)),e[i]=void 0),r[i]},(define=function(r,i,n){if("function"==typeof r)return r();e[r]=[i,n]}).amd=!0}();/*!
  * https://github.com/paulmillr/es6-shim
