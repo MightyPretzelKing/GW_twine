@@ -9,7 +9,7 @@
 </head>
 <body>
 <tw-story><noscript><tw-noscript>JavaScript needs to be enabled to play On the Shores of Melancholia.</tw-noscript></noscript></tw-story>
-<tw-storydata name="On the Shores of Melancholia" startnode="1" creator="Twine" creator-version="2.12.0" format="Harlowe" format-version="3.3.9" ifid="71456E2D-204A-4A1F-8795-AEC15AA1C63D" options="" tags="" zoom="0.6" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css"></style><script role="script" id="twine-user-script" type="text/twine-javascript"></script><tw-tag name="startup" color="yellow"></tw-tag><tw-passagedata pid="1" name="Untitled Passage" tags="" position="575,250" size="100,100">(align:&quot;=&gt;&lt;=&quot;)+(box:&quot;X=&quot;)[On the Shores of Melancholia]
+<tw-storydata name="On the Shores of Melancholia" startnode="1" creator="Twine" creator-version="2.12.0" format="Harlowe" format-version="3.3.9" ifid="71456E2D-204A-4A1F-8795-AEC15AA1C63D" options="" tags="" zoom="0.6" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css"></style><script role="script" id="twine-user-script" type="text/twine-javascript"></script><tw-tag name="startup" color="yellow"></tw-tag><tw-passagedata pid="1" name="StoryStart" tags="" position="575,250" size="100,100">(align:&quot;=&gt;&lt;=&quot;)+(box:&quot;X=&quot;)[On the Shores of Melancholia]
 
 [[Begin]]
 [[Skip to find Stormie quest-&gt;StormieQuest]]
@@ -74,7 +74,7 @@ Lucy nods, remembering your are new. &quot;Little girl, nine years old.&quot; Lu
 
 Lucy notices your hestiation. She waves a hand in dismissal. 
 &quot;Right. You&#39;re busy. Windmill stuff. I&#39;m sure Helvia can handle it. She&#39;s responsible. Okay. Bye!&quot; She darts off again, heading to the furnace rooms. A trace of smoke is visible in the distance.
-{(set: $findStormieQuest to &quot;refused&quot;)
+{(set: $findStormieQuest to &quot;helvia&quot;)
 }
 (display: &quot;New Termina&quot;)</tw-passagedata><tw-passagedata pid="13" name="Look for stormie" tags="" position="900,325" size="100,100">//&quot;Yeah, I can look for her.&quot;//
 
@@ -89,15 +89,17 @@ Lucy gives you a quick pat on the shoulder.
 [[Go to the furnaces-&gt;Furnace room]]
 [[Take the North path-&gt;North path]]
 [[Take the West path-&gt;West path]]
-[[Take the East path-&gt;East path]]</tw-passagedata><tw-passagedata pid="15" name="Lucy&#39;s workshop" tags="" position="1400,800" size="100,100">You climb the crude stone steps up the small hill to Lucy&#39;s workshop. The building is made of several materials, metal scrap, bricks, stones, and lumber.
+[[Take the East path-&gt;East path]]</tw-passagedata><tw-passagedata pid="15" name="Lucy&#39;s workshop" tags="" position="1400,800" size="100,100">You climb the crude stone steps up the small hill to Lucy&#39;s workshop. The building is made of several materials, metal scrap, bricks, stones, and lumber. A wooden shed sits off to the side of the building.
 
 (if: $isLucyHome is true)[The light is on inside.
 
 [[Knock on the door-&gt;Inside Lucy&#39;s workshop]]]
 {(else:)[The interior is dark.]}
+[[Examine the shed-&gt;Workshop shed]]
 [[Back to the square-&gt;New Termina]]</tw-passagedata><tw-passagedata pid="16" name="Town Hall" tags="" position="1625,1300" size="100,100">You approach the doors to New Termina&#39;s Town Hall, which doubles as the Professor&#39;s home. The building is certainly the nicest building in New Termina.
 
-[[Enter-&gt;Inside town hall]]</tw-passagedata><tw-passagedata pid="17" name="Furnace room" tags="" position="875,1425" size="100,100"></tw-passagedata><tw-passagedata pid="18" name="North path" tags="" position="1000,1550" size="100,100"></tw-passagedata><tw-passagedata pid="19" name="West path" tags="" position="1125,1550" size="100,100">//You take the West path.//
+[[Enter-&gt;Inside town hall]]
+[[Back to the square-&gt;New Termina]]</tw-passagedata><tw-passagedata pid="17" name="Furnace room" tags="" position="875,1425" size="100,100"></tw-passagedata><tw-passagedata pid="18" name="North path" tags="" position="1000,1550" size="100,100"></tw-passagedata><tw-passagedata pid="19" name="West path" tags="" position="1125,1550" size="100,100">//You take the West path.//
 
 The trees begin to thin, opening up to a large green space. 
 There is a sign that reads:
@@ -109,25 +111,28 @@ Fields
 
 [[Take the cliff path-&gt;Windmill cliff]]
 [[Take the Lighthouse path-&gt;Lighthouse path]]
-[[Walk through the field]]</tw-passagedata><tw-passagedata pid="20" name="East path" tags="" position="875,1550" size="100,100"></tw-passagedata><tw-passagedata pid="21" name="Windmill cliff" tags="" position="1125,1675" size="100,100">You follow the path for a short while, before it opens to clear area. At the end of the small clearing is a cliff, dropping down to the beach. The ground is rocky and solid. The wind is strong here, blowing your hair across your face.
+[[Walk through the field]]
+[[Back to New Termina-&gt;New Termina]]</tw-passagedata><tw-passagedata pid="20" name="East path" tags="" position="875,1550" size="100,100"></tw-passagedata><tw-passagedata pid="21" name="Windmill cliff" tags="" position="1125,1675" size="100,100">You follow the path for a short while, before it opens to clear area. At the end of the small clearing is a cliff, dropping down to the beach. The ground is rocky and solid. The wind is strong here, blowing your hair across your face.
 
-(if: $windmillCliffFound is false)[(link:&quot;\&quot;This is a good spot for the windmill...\&quot;&quot;)[//&quot;I should tell the Professor.&quot;//
-{(set: $windmillCliffFound to true)}]]
-(if: $windmillCliffReported is true)[ Lucy is kneeling down, hammering iron pegs into the tough ground.
+(if: $windmillCliffQuest is &quot;unfound&quot;)[(link:&quot;\&quot;This is a good spot for the windmill...\&quot;&quot;)[//&quot;I should tell the Professor.&quot;//
+{(set: $windmillCliffQuest to &quot;found&quot;)}]]
+(if: $windmillCliffQuest is &quot;reported&quot;)[ Lucy is kneeling down, hammering iron pegs into the tough ground.
 [[Approach Lucy]] ]
 [[Back-&gt;West path]]</tw-passagedata><tw-passagedata pid="22" name="Lighthouse path" tags="" position="1250,1675" size="100,100"></tw-passagedata><tw-passagedata pid="23" name="Walk through the field" tags="" position="1000,1675" size="100,100">You walk through the tall green grass, pushing the dew covered blades out of the way.
 At the oppisite end of the field, you see what looks like a barn.
 To your right, back towards the treeline, is a small opening in the trees. Many colorful flowers can be seen.
 
 [[Go to the barn]]
-[[Investigate the flowers]]</tw-passagedata><tw-passagedata pid="24" name="Go to the barn" tags="" position="1000,1800" size="100,100"></tw-passagedata><tw-passagedata pid="25" name="Investigate the flowers" tags="" position="1125,1800" size="100,100">You pass back through the treeline. The undergrowth here is bright and colorful with many different kinds of flowers.
+[[Investigate the flowers]]
+[[Back-&gt;West path]]</tw-passagedata><tw-passagedata pid="24" name="Go to the barn" tags="" position="1000,1800" size="100,100"></tw-passagedata><tw-passagedata pid="25" name="Investigate the flowers" tags="" position="1125,1800" size="100,100">You pass back through the treeline. The undergrowth here is bright and colorful with many different kinds of flowers.
 
 [[Go back-&gt;Walk through the field]]
 [[Continue-&gt;Flower field]]</tw-passagedata><tw-passagedata pid="26" name="Flower field" tags="" position="1125,1925" size="100,100">You enter a clearing full of bright flowers. Inexplicibly, the sun seems to shine brighter and warmer here.
 
 (if: $findStormieQuest is &quot;active&quot;)[A head of ruffled blue hair is visible in the center of the field.
 
-[[&quot;Stormie?&quot;]]]</tw-passagedata><tw-passagedata pid="27" name="&quot;Stormie?&quot;" tags="" position="1125,2050" size="100,100">//&quot;Stormie?&quot;//
+[[&quot;Stormie?&quot;]]](else:)[=
+[[Back-&gt;Investigate the flowers]]</tw-passagedata><tw-passagedata pid="27" name="&quot;Stormie?&quot;" tags="" position="1125,2050" size="100,100">//&quot;Stormie?&quot;//
 
 The little girl&#39;s face snaps in your direction, and widens in a joyful grin.
 &quot;Hiiiii!&quot; she exclaims, waving wing at you.
@@ -206,8 +211,10 @@ Lucy, now with her frustration out of the way, turns to you.
 (set: $playerName to &quot;Morgan&quot;)
 (set: $nameGiven to false)
 (set: $memoryGiven to false)
-(set: $windmillCliffFound to false)
-(set: $windmillCliffReported to false)
+(set: $windmillCliffQuest to &quot;unoffered&quot;)
+(set: $sneak to 0)
+(set: $pegsQuest to &quot;unoffered&quot;)
+(set: $hasPegs to &quot;shed&quot;)
 }</tw-passagedata><tw-passagedata pid="35" name="Inside Lucy&#39;s workshop" tags="" position="1400,1000" size="100,100">//You knock on the door.//
 
 Lucy opens the door wide, allowing you inside.
@@ -228,7 +235,7 @@ Helvia speaks up. &quot;Hi. Uh. Welcome. What is your name? What can you remembe
 
 (dialog: bind $playerLastRemembered,&quot;The last thing you remember:&quot;, &quot;Dinner with my family&quot;,&quot;On the road with friends&quot;,&quot;A quiet night in my room&quot;)
 
-[[$playerLastRemembered-&gt;remembered]]</tw-passagedata><tw-passagedata pid="41" name="remembered" tags="" position="500,1550" size="100,100">//&quot;I remember $playerLastRemembered&quot;//
+[[$playerLastRemembered-&gt;remembered]]</tw-passagedata><tw-passagedata pid="41" name="remembered" tags="" position="425,1550" size="100,100">//&quot;I remember $playerLastRemembered&quot;//
 
 Marcellus nods.
 (set: $memoryGiven to true)
@@ -236,11 +243,11 @@ Marcellus nods.
 
 (input-box:2bind $playerName,&quot;===XXXX===&quot;,1,&quot;Your name&quot;)
 (link:&quot;Confirm&quot;)[=
-[[&quot;$playerName.&quot;-&gt;give name]]</tw-passagedata><tw-passagedata pid="43" name="give name" tags="" position="650,1550" size="100,100">//&quot;My name is $playerName&quot;//
+[[&quot;$playerName.&quot;-&gt;give name]]</tw-passagedata><tw-passagedata pid="43" name="give name" tags="" position="725,1550" size="100,100">//&quot;My name is $playerName&quot;//
 
 Helvia smiles. &quot;Nice to meet you $playerName.&quot;
 (set: $nameGiven to true)
-(display: &quot;IntroBlock&quot;)</tw-passagedata><tw-passagedata pid="44" name="IntroBlock" tags="" position="325,1300" size="100,100">{(if: $memoryGiven is false)[ [[Try to recall how you got here]] ]}
+(display: &quot;IntroBlock&quot;)</tw-passagedata><tw-passagedata pid="44" name="IntroBlock" tags="" position="575,1550" size="100,100">{(if: $memoryGiven is false)[ [[Try to recall how you got here]] ]}
 {(if: $nameGiven is false)[ [[Introduce yourself]] ]}
 {(if: $memoryGiven is true and $nameGiven is true)[ [[Continue-&gt;given]] ]}</tw-passagedata><tw-passagedata pid="45" name="given" tags="" position="575,1700" size="100,100">Once you introduce yourself, Marcellus waves for you to follow him.
 
@@ -255,15 +262,15 @@ Marcellus waves his arm over the stone and the surronding buildings. &quot;Welco
 
 Anton sits in a chair, with maps laid out on the table.
 
-[[Leave-&gt;Town Hall]]
-(if: $windmillCliffFound is true)[ [[&quot;I think I found a good spot for the windmill.&quot;]] ]</tw-passagedata><tw-passagedata pid="47" name="WindmillCliffQuest" tags="" position="1000,500" size="100,100">After a moment of silence, Anton speaks up. &quot;Well, I might have a job for you. Might help you get your bearings, get a feel for the island.&quot;
+(if: $findStormieQuest is &quot;unoffered&quot;)[ [[Leave-&gt;StormieQuest]] ](else:)[ [[Leave-&gt;Town Hall]] ]
+(if: $windmillCliffQuest is &quot;found&quot;)[ [[&quot;I think I found a good spot for the windmill.&quot;]] ]</tw-passagedata><tw-passagedata pid="47" name="WindmillCliffQuest" tags="" position="1400,200" size="100,100">After a moment of silence, Anton speaks up. &quot;Well, I might have a job for you. Might help you get your bearings, get a feel for the island.&quot;
 
 (link:&quot;\&quot;What is it?\&quot;&quot;)[=
 
 At your question, he continues. &quot;We&#39;re always trying to improve New Termina. The newest project is a windmill. We haven&#39;t started yet, and still need to find an ideal place to build it. Think you could scout the nearby land for us?&quot;
 
-[[&quot;I can do that.&quot;-&gt;Accept windmill quest]]</tw-passagedata><tw-passagedata pid="48" name="Accept windmill quest" tags="" position="1000,625" size="100,100">//&quot;I can do that.&quot;//
-
+[[&quot;I can do that.&quot;-&gt;Accept windmill quest]]</tw-passagedata><tw-passagedata pid="48" name="Accept windmill quest" tags="" position="1400,375" size="100,100">//&quot;I can do that.&quot;//
+(set: $windmillCliffQuest to &quot;unfound&quot;)
 Anton gives you a curt nod. &quot;Glad to hear it. The spot needs to be windy, nearby the town, and with a sturdy foundation. Got it?&quot;
 
 (link: &quot;\&quot;Got it.\&quot;&quot;)[=
@@ -277,14 +284,88 @@ Anton looks up from the table. &quot;Really? Let&#39;s hear it then.&quot;
 (link: &quot;Tell him about the cliff.&quot;)[=//You tell him about the cliff.//
 
 He rubs his chin listening to your explaination. &quot;Alright. I trust you. I&#39;ll let Lucy know. See if you can meet her there sometime soon.&quot;
-(set: $windmillCliffReported to true)(set: $isLucyHome to false)
-[[&quot;Yes sir.&quot;-&gt;Inside town hall]]</tw-passagedata><tw-passagedata pid="50" name="Approach Lucy" tags="" position="1250,1800" size="100,100"></tw-passagedata><tw-passagedata pid="51" name="&quot;How do I go home?&quot;" tags="" position="700,1825" size="100,100">//&quot;How do I go home?&quot;//
+(set: $windmillCliffQuest to &quot;reported&quot;)(set: $isLucyHome to false)(set: $findStormieQuest to &quot;helvia&quot;)
+[[&quot;Yes sir.&quot;-&gt;Inside town hall]]</tw-passagedata><tw-passagedata pid="50" name="Approach Lucy" tags="" position="1550,200" size="100,100">You walk up to Lucy. She hasn&#39;t noticed you yet, continuing to hammer pegs into the ground.
+//Clang!//
+//Clang!//
+(set: $sneak to 0)
+[[&quot;Ahem.&quot;]]
+(if: [[Sneak closer]]</tw-passagedata><tw-passagedata pid="51" name="&quot;How do I go home?&quot;" tags="" position="650,1825" size="100,100">//&quot;How do I go home?&quot;//
 
 Marcellus glances away awkwardly. &quot;Well,&quot; he starts, rubbing the back of his neck, &quot;we can worry about that later.&quot; Helvia also avoids eye contact, neither of them seem keen to answer your question.
 
 Helvia pipes up, &quot;We&#39;ll take you to our dad. He&#39;s in charge around here.&quot; She waves you towards a building constructed entirely of stone.&quot;
 
-[[Follow]]</tw-passagedata><tw-passagedata pid="52" name="&quot;It&#39;s... charming!&quot;" tags="" position="575,1825" size="100,100">//&quot;It&#39;s... charming!</tw-passagedata><tw-passagedata pid="53" name="Follow" tags="" position="575,1950" size="100,100"></tw-passagedata></tw-storydata>
+[[Follow]]</tw-passagedata><tw-passagedata pid="52" name="&quot;It&#39;s... charming!&quot;" tags="" position="500,1825" size="100,100">//&quot;It&#39;s... charming!&quot;//
+
+&quot;Yeah, I sure think so,&quot; Marcellus replies.
+&quot;Though it&#39;s the only thing we&#39;ve known,&quot; Helvia mentions. &quot;Anyway, our father would like to meet you. He&#39;s in charge, mostly.&quot; She waves you towards a building make of stone.
+
+[[Follow]]</tw-passagedata><tw-passagedata pid="53" name="Follow" tags="" position="575,1950" size="100,100">You follow Helvia to the stone building. It has a large chimney protruding from the top. A man steps outside of the building as you approach. He has a scruffy beard and round glasses. He is an older man, and wears a trenchcoat and a flatcap hat.
+
+[[skip forwards to town hall-&gt;WindmillCliffQuest]]</tw-passagedata><tw-passagedata pid="54" name="&quot;Ahem.&quot;" tags="" position="1550,325" size="100,100">//&quot;Ahem.&quot;//
+(if: $sneak = 0)[Lucy turns around to notice you. &quot;Oh hey mate. What ya need?&quot;](else-if: $sneak = 1)[Lucy turns around quickly, wielding her hammer. &quot;Gah! Oh. Sorry mate. You scared me. What ya need?&quot;]
+(else:)[idk man something broke]
+(if: $pegsQuest is &quot;found&quot;)[ [[&quot;I got the pegs&quot;]] ](else:)[ [[&quot;How is the windmill going?&quot;]] ]</tw-passagedata><tw-passagedata pid="55" name="Sneak closer" tags="" position="1675,325" size="100,100">You sneak closer to Lucy. She hasn&#39;t noticed you yet, continuing to hammer pegs into the ground.
+//Clang!//
+//Clang!//
+(set: $sneak = 1)
+[[&quot;Ahem.&quot;]]
+[[Sneak even closer]]</tw-passagedata><tw-passagedata pid="56" name="Sneak even closer" tags="" position="1675,450" size="100,100">You sneak even closer to Lucy. She hasn&#39;t noticed you yet, continuing to hammer pegs into the ground.
+//Clang!//
+//Clang!//
+(set: $sneak = 2)
+[[&quot;Ahem.&quot;]]
+[[Closer...]]</tw-passagedata><tw-passagedata pid="57" name="Closer..." tags="" position="1675,575" size="100,100">You sneak up right behind Lucy. She finally notices.
+&quot;Gah!&quot; She swings her hammer round and strikes you in the gut, pulling the swing at the last second to lessen the blow. You fall to the ground with a grunt.
+Lucy gasps. &quot;Sorry mate! You scared the piss out of me!&quot;
+
+(link: &quot;\&quot;Sorry.\&quot;&quot;)[=
+Lucy offers you a hand.
+(link: &quot;Take her hand&quot;)[=
+You take her hand and she helps you back up. &quot;Alright,&quot; she starts, &quot;what can I help you with?&quot;
+
+[[&quot;How is the windmill going?&quot;]]</tw-passagedata><tw-passagedata pid="58" name="&quot;How is the windmill going?&quot;" tags="" position="1550,575" size="100,100">//&quot;How is the windmill going?&quot;//
+
+&quot;Aye, it&#39;s going just right. I&#39;m outlining the foundation at the moment.&quot; Lucy looks at you blankly for a moment, before remembering.
+&quot;Oh yah! Thanks for spottin this spot. It&#39;s perfect.&quot; Lucy glances back at her work. She notices her pile of spare pegs is running low. She turns back to you. 
+&quot;$playerName, ya think you could do me a favor and fetch me some more pegs? They should be in the shed next to my workshop.&quot;
+
+(link: &quot;\&quot;Sure.\&quot;&quot;)[=
+&quot;Thanks mate.&quot; Lucy kneels back down and gets to hammering again.
+//Clang!//
+//Clang!//
+(set: $pegsQuest to &quot;active&quot;)
+[[Continue-&gt;Windmill cliff]]</tw-passagedata><tw-passagedata pid="59" name="Workshop shed" tags="" position="1600,800" size="100,100">You push open the thin wooden door to the shed. (if: $pegsQuest is &quot;active&quot;)[Those iron pegs must be around here somewhere...]
+
+(link: &quot;Check under the table.&quot;)[Hmm. Just scrap metal and dust. (link: &quot;Check in the cabniet.&quot;)[A few jars of oil, and many different kinds of gears. (link: &quot;Check the crate in the corner.&quot;)[You open the crate to find a small bundle of pegs tied together with twine. There are a little over half a dozen. (link: &quot;Take the bundle.&quot;)[ You pick up the bundle of iron pegs.
+
+You here shifting behind you. In the doorway stands Isamu.
+&quot;Greetings $playerName-san, I did not expect to find you here.&quot;
+
+(link:&quot;\&quot;Lucy sent me to bring her more iron pegs.\&quot;&quot;)[=//&quot;Lucy sent me to bring her more iron pegs.&quot;//
+
+Isamu nods. &quot;I see. I have also come in search of iron pegs, for a quest of my own. There is a part of the Father Mountain that I have not searched yet. I need them to assist my climbing.&quot; He steps closer to you, looking at the bundle in your hands. &quot;If possible, I would like to take them. I am getting closer to the way home. I know it.&quot;
+(set: $pegsQuest to &quot;found&quot;)
+[[Give Isamu the pegs]]
+[[Refuse-&gt;Don&#39;t give Isamu the pegs]] ]]]]</tw-passagedata><tw-passagedata pid="60" name="Give Isamu the pegs" tags="" position="1600,925" size="100,100">You had the bundle of pegs to Isamu. He takes them gently, and bows to you. &quot;Thank you, $playerName-san. I swear I will find us a way off this island.&quot;
+Isamu exits the shed.
+(set: $hasPegs to &quot;isamu&quot;)
+[[Continue-&gt;Workshop shed]]</tw-passagedata><tw-passagedata pid="61" name="Don&#39;t give Isamu the pegs" tags="" position="1725,925" size="100,100">//&quot;Sorry, but I told Lucy I would bring them to her.&quot;//
+
+Isamu frowns slightly. &quot;I understand. I will find something else for my quest. Though nothing will be quite as secure as these. Goodbye $playerName-san.&quot;
+Isamu leaves the shed.
+(set: $hasPegs to &quot;player&quot;)
+[[Continue]]</tw-passagedata><tw-passagedata pid="62" name="&quot;I got the pegs&quot;" tags="" position="1800,375" size="100,100">//&quot;I got the pegs&quot;//
+
+You produce the bundle of iron pegs and hand them to Lucy. She takes them from you and tosses them on the ground next to her diminishing pile of spare pegs.
+&quot;Aye, that&#39;s exactly what I need. Thanks mate.&quot;
+
+Lucy goes back to hammering.
+//Clang!//
+//Clang!//
+
+[[Windmill cliff]]</tw-passagedata></tw-storydata>
 <script title="Twine engine code" data-main="harlowe">(function(){"use strict";
 var require,define;!function(){var e={},r={};require=function(i){var n=e[i];return n&&(r[i]=n[1].apply(void 0,n[0].map(require)),e[i]=void 0),r[i]},(define=function(r,i,n){if("function"==typeof r)return r();e[r]=[i,n]}).amd=!0}();/*!
  * https://github.com/paulmillr/es6-shim
